@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Trust a Model | Ali Bakhareba</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.cmp th{background:var(--navy);color:#fff;text-align:left;padding:8px}
+.cmp td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid #2f6f6a;border-radius:8px;padding:14px 18px;margin-top:12px}
+.q h3{margin:0 0 6px;font-size:18px;color:#16324f}
+.q p{margin:0 0 6px}.q .ask{font-size:15px;color:var(--muted);margin:0}
+.chart img{width:100%;max-width:640px;border:1px solid var(--line);border-radius:8px}
+</style></head><body>
+<header class="site"><div class="wrap"><a href="index.html">Ali Bakhareba</a>
+<nav><a href="index.html#about">About</a><a href="index.html#artifacts">Artifacts</a><a href="index.html#contact">Contact</a></nav></div></header>
+<div class="wrap">
+<div class="art-head">
+ <div class="hero" style="padding:0;border:0"><div class="kicker">Artifact 5 · AIML-500 Machine Learning Fundamentals · Workshop 5</div></div>
+ <div class="toc">On this page:
+ <a href="#title">Title</a><a href="#audience">Target Audience</a><a href="#introduction">Introduction</a><a href="#description">Description</a><a href="#lessons">The lessons</a><a href="#objective">Objective</a><a href="#process">Process</a><a href="#tools">Tools and Technologies Used</a><a href="#value">Value Proposition</a><a href="#unique">Unique Value</a><a href="#relevance">Relevance</a><a href="#references">References</a></div>
+</div>
+<div class="field" id="title"><h2>Title</h2>
+<h1 style="margin:0">Before You Trust a Model: Lessons From a Hospital AI That Went Live</h1></div>
+
+<div class="field" id="audience"><h2>Target Audience</h2>
+<p>Insights managers, analytics leads and clients who are asked to approve, buy or rely on a predictive model, such as a churn, targeting or brand-tracking model, and need to judge whether it has been tested properly.</p></div>
+
+<div class="field" id="introduction"><h2>Introduction</h2>
+<p>Most published machine learning models stop at a good test score. Few report what happened when people started using them. Sepsis Watch, a deep learning system built at Duke University Hospital to flag emergency patients at risk of sepsis, is an exception: two peer-reviewed papers follow it from development to daily use (Bedoya et al., 2020; Sendak et al., 2020). I analyzed it for my Workshop 5 assignment on model validation and verification. Healthcare is far from market research, but the questions a team should ask before trusting a model are the same.</p></div>
+
+<div class="field" id="description"><h2>Description</h2>
+<p>The page has three parts: the key numbers from the case, including one that shows why accuracy alone would have misled the team; what the project did well and where it fell short; and six questions a research team can ask before relying on any predictive model, each translated into a research example.</p></div>
+
+<div class="field" id="lessons"><h2>The lessons</h2>
+<h3>The case in numbers</h3>
+<div class="tablewrap"><table class="cmp">
+<tr><th>Measure</th><th>Result</th><th>Why it matters</th></tr>
+<tr><td>Development data</td><td>42,979 emergency visits, split 80/10/10 for training, tuning and testing</td><td>A held-out test set the model never saw</td></tr>
+<tr><td>Later-period test</td><td>39,786 visits from March to August 2018</td><td>Shows whether the model still works after patients and practices change</td></tr>
+<tr><td>Ranking quality (C-statistic)</td><td>0.88, ahead of every comparison method</td><td>Better than simpler models, but not by a large margin</td></tr>
+<tr><td>Alerts at about 3 per hour</td><td>About 10.5 of 17.9 daily sepsis cases caught, a median of 5 hours early</td><td>Roughly four in ten cases were still missed: a deliberate trade-off</td></tr>
+<tr><td>Sepsis rate in the later cohort</td><td>6.4%</td><td>A model that never raised an alert would be about 94% “accurate” and useless</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--muted)">Source: Bedoya et al. (2020); alert figures as reported in that study.</p>
+<div class="chart"><img src="assets/model-trust-preview.svg" alt="Bar chart: the deep learning model scored 0.88, Cox regression 0.849, random forest 0.836, logistic regression 0.822, SIRS 0.756, NEWS 0.619 and qSOFA 0.481"></div>
+<h3 style="margin-top:22px">Six questions to ask before you trust a model</h3>
+<div class="q"><h3>1. Was it tested on a later time period?</h3><p>Duke trained on older records and then tested the model on more than 39,000 visits from a later period. A random split only shows the model works on data like its training set; a later period shows whether it survives change.</p><p class="ask">In research terms: test a churn or targeting model on the most recent wave, not on a random slice of the same data it learned from.</p></div><div class="q"><h3>2. Does it beat a simple baseline?</h3><p>The deep learning model was compared with logistic regression, random forest and the scoring rules clinicians already used. It won, but the gap to simpler models was small.</p><p class="ask">In research terms: ask how a model compares with last year’s rule of thumb or a basic regression before paying for something more complex.</p></div><div class="q"><h3>3. Is the threshold set by what the team can act on?</h3><p>Duke set the alert level by how many alerts nurses could handle, about three an hour, and accepted that some cases would be missed.</p><p class="ask">In research terms: decide how many flagged customers or respondents the team can follow up on, then set the cut-off to match.</p></div><div class="q"><h3>4. Are results reported by segment?</h3><p>The authors said bias was a risk but did not report performance by race, sex or age. An overall score can hide a group the model serves badly.</p><p class="ask">In research terms: ask for accuracy by region, age group or customer segment, not only the overall number.</p></div><div class="q"><h3>5. Does the label measure the real outcome?</h3><p>Part of Duke’s sepsis label depended on a clinician ordering a blood test, so the model may partly learn when doctors are already worried. Obermeyer et al. (2019) showed how a convenient proxy label can make a fair-looking model unfair.</p><p class="ask">In research terms: check whether “churned” or “satisfied” is measured directly, or through a stand-in such as a complaint call or a single survey score.</p></div><div class="q"><h3>6. Was it tested somewhere new, and is it monitored?</h3><p>Duke validated at one hospital only. When another widely used sepsis model was tested at a different health system, it performed much worse than expected (Wong et al., 2021). Duke did run the model silently for three months and monitor its inputs and outputs after launch.</p><p class="ask">In research terms: pilot a model in a new market or client before rolling it out, and agree what will be tracked and what triggers retraining.</p></div>
+</div>
+
+<div class="field" id="objective"><h2>Objective</h2>
+<p>To give research teams a short, evidence-based set of questions for judging a predictive model before they rely on it, drawn from one of the few projects that published both its validation and what happened after launch.</p></div>
+
+<div class="field" id="process"><h2>Process</h2>
+<ol>
+<li><b>Chose a documented case:</b> for the 5.3 assignment, I picked a published project with peer-reviewed papers on both development and deployment.</li>
+<li><b>Checked the figures:</b> I compared the cohort sizes, C-statistics and lead time with the original papers.</li>
+<li><b>Compared it with the course model lifecycle:</b> data preparation, validation, metrics, safeguards, deployment and monitoring.</li>
+<li><b>Added outside evidence</b> on proxy labels and on a sepsis model that failed at another site, to show what single-site validation can miss.</li>
+<li><b>Adapted it for the portfolio:</b> replaced clinical detail with what a research team needs, turned the lessons into six questions, and added a research example to each.</li>
+</ol></div>
+
+<div class="field" id="tools"><h2>Tools and Technologies Used</h2>
+<ul>
+<li>Peer-reviewed sources: Bedoya et al. (2020), Sendak et al. (2020), Obermeyer et al. (2019) and Wong et al. (2021)</li>
+<li>Claude (Anthropic): searched for documented cases, drafted the original report and helped adapt it into this page, including the HTML, CSS and chart. I chose the case path, checked the key figures against the papers and wrote the connection to market research.</li>
+<li>Microsoft Word: the APA-formatted assignment submission</li>
+<li>HTML, CSS and SVG: this page and the chart</li>
+<li>GitHub Pages: hosting the portfolio</li>
+</ul></div>
+
+<div class="field" id="value"><h2>Value Proposition</h2>
+<div class="vp">This page gives research teams six practical questions to ask before relying on a predictive model, so weak validation is caught before a model’s results reach a client or shape a decision.</div></div>
+
+<div class="field" id="unique"><h2>Unique Value</h2>
+<p>Most guidance on model validation is written for data scientists. This page starts from a real project that went into daily use and translates each lesson into a research decision, such as testing on the latest wave or reporting results by segment. It also shows what the project missed, not only what it did well.</p></div>
+
+<div class="field" id="relevance"><h2>Relevance</h2>
+<p>This artifact completes my portfolio with a skill the other four do not show: judging a model after it is built. Artifact 1 placed AI developments in context, Artifact 2 helped choose an approach, Artifact 3 explained a technical idea to beginners, and Artifact 4 checked data before modeling. This one evaluates a finished model against the Workshop 5 lifecycle, which is what a research team must do before trusting a vendor’s or a colleague’s model.</p></div>
+
+<div class="field refs" id="references"><h2>References</h2>
+<p>Awan, A. A. (2022, October 3). <i>The machine learning life cycle explained</i>. DataCamp. <a href="https://www.datacamp.com/blog/machine-learning-lifecycle-explained">https://www.datacamp.com/blog/machine-learning-lifecycle-explained</a></p>
+<p>Bedoya, A. D., Futoma, J., Clement, M. E., Corey, K., Brajer, N., Lin, A., Simons, M. G., Gao, M., Nichols, M., Balu, S., Heller, K., Sendak, M., &amp; O’Brien, C. (2020). Machine learning for early detection of sepsis: An internal and temporal validation study. <i>JAMIA Open, 3</i>(2), 252–260. <a href="https://doi.org/10.1093/jamiaopen/ooaa006">https://doi.org/10.1093/jamiaopen/ooaa006</a></p>
+<p>Indiana Wesleyan University. (2026). <i>5.3 Assignment: Model validation and verification</i> [Lesson]. AIML-500 Machine Learning Fundamentals, Brightspace.</p>
+<p>Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <i>Science, 366</i>(6464), 447–453. <a href="https://doi.org/10.1126/science.aax2342">https://doi.org/10.1126/science.aax2342</a></p>
+<p>Sendak, M. P., Ratliff, W., Sarro, D., Alderton, E., Futoma, J., Gao, M., Nichols, M., Revoir, M., Yashar, F., Miller, C., Kester, K., Sandhu, S., Corey, K., Brajer, N., Tan, C., Lin, A., Brown, T., Engelbosch, S., Anstrom, K., . . . O’Brien, C. (2020). Real-world integration of a sepsis deep learning technology into routine clinical care: Implementation study. <i>JMIR Medical Informatics, 8</i>(7), Article e15182. <a href="https://doi.org/10.2196/15182">https://doi.org/10.2196/15182</a></p>
+<p>Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., &amp; Singh, K. (2021). External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. <i>JAMA Internal Medicine, 181</i>(8), 1065–1070. <a href="https://doi.org/10.1001/jamainternmed.2021.2626">https://doi.org/10.1001/jamainternmed.2021.2626</a></p>
+</div>
+
+<footer>© 2026 Ali Bakhareba · Coursework artifact, M.S. in Artificial Intelligence – Data Analytics, Indiana Wesleyan University. Based on published research; no patient data was used. <a href="index.html">Back to portfolio home</a></footer>
+</div></body></html>

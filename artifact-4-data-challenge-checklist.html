@@ -32,11 +32,14 @@ details.sum p{font-size:15px;margin:8px 0 0}
 <div class="art-head">
  <div class="hero" style="padding:0;border:0"><div class="kicker">Artifact 4 · AIML-500 Machine Learning Fundamentals · Workshop 4</div></div>
  <div class="toc">On this page:
- <a href="#title">Title</a><a href="#introduction">Introduction</a><a href="#description">Description</a><a href="#checklist">The checklist</a><a href="#objective">Objective</a><a href="#process">Process</a><a href="#tools">Tools and Technologies Used</a><a href="#value">Value Proposition</a><a href="#unique">Unique Value</a><a href="#relevance">Relevance</a><a href="#references">References</a></div>
+ <a href="#title">Title</a><a href="#audience">Target Audience</a><a href="#introduction">Introduction</a><a href="#description">Description</a><a href="#checklist">The checklist</a><a href="#objective">Objective</a><a href="#process">Process</a><a href="#tools">Tools and Technologies Used</a><a href="#value">Value Proposition</a><a href="#unique">Unique Value</a><a href="#relevance">Relevance</a><a href="#references">References</a></div>
 </div>
 
 <div class="field" id="title"><h2>Title</h2>
 <h1 style="margin:0">Before the Model: A Data-Challenge Checklist for Insights Teams</h1></div>
+
+<div class="field" id="audience"><h2>Target Audience</h2>
+<p>Insights managers and analysts who are about to train, scale or share a model and want to catch data problems before results reach a client.</p></div>
 
 <div class="field" id="introduction"><h2>Introduction</h2>
 <p>Research teams now feed review text, customer records and survey data into machine learning models, and most model failures start with the data rather than the algorithm. This artifact comes from my Workshop 4 assignment, an interactive exercise with an AI coach that set three realistic data problems: cleaning messy customer reviews, scaling a résumé-screening model to a new country, and two hospitals building a model together without sharing raw records. I turned the decisions I made in that exercise into a short checklist an insights team can run before it trains, scales or shares a model.</p></div>
@@ -91,6 +94,15 @@ details.sum p{font-size:15px;margin:8px 0 0}
 <li>Name the risks that remain (for example, hacking) and test the model at each partner separately.</li>
 </ul><p class="ask"><b>In research terms:</b> before combining client data with panel or agency data, ask who may use the combined result, and for what.</p></div>
 
+<h3 style="margin-top:24px">Example: using the checklist on a real research decision</h3>
+<p style="font-size:14px;color:var(--muted);margin-top:0">An illustrative scenario, not a client project.</p>
+<p>A brand team wants AI to code 5,000 open-ended answers to “Why did you choose this brand?” from a tracking study in two countries.</p>
+<ul>
+<li><b>Clean:</b> before coding, check what the cleaning rules drop. Very short answers such as “price” or an emoji still say something, so they get a code rather than being deleted.</li>
+<li><b>Scale:</b> the code frame was built on answers from the first country. Before applying it to the second, hand-code a sample of 200 answers there and compare them with the AI’s codes. If they disagree often, adjust the frame first.</li>
+<li><b>Share:</b> if the answers go to an outside AI tool, remove names and contact details, and confirm the study’s consent covers that use.</li>
+</ul>
+<p>The result is the same coding job, but with three decisions made on purpose instead of by default.</p>
 <h3 style="margin-top:24px">Where my first instinct was wrong</h3>
 <div class="tablewrap"><table class="cmp">
 <tr><th>First instinct</th><th>What I decided</th><th>Why it matters for a research team</th></tr>
@@ -146,7 +158,9 @@ details.sum p{font-size:15px;margin:8px 0 0}
 <p>This artifact adds a skill my first three do not show. Artifact 1 placed AI developments in context, Artifact 2 applied technical understanding to a project decision, and Artifact 3 explained a technical idea to beginners. This one is about judging data before trusting a model: cleaning, bias, privacy and governance, which are the Workshop 4 outcomes. It connects directly to research work, where survey, review and customer data are the raw material of every insight.</p></div>
 
 <div class="field refs" id="references"><h2>References</h2>
-<p>No outside sources are quoted on this page. The scenarios come from the AIML-500 Workshop 4 assignment “4.3 Data Challenge Scenarios” and the 4.2 lesson on data challenges in machine learning (Indiana Wesleyan University, 2026).</p>
+<p>No outside sources are quoted on this page. The scenarios come from two course activities, available to enrolled students in Brightspace:</p>
+<p>Indiana Wesleyan University. (2026). <i>4.2 Quiz: Data challenges in machine learning</i> [Lesson]. AIML-500 Machine Learning Fundamentals, Brightspace.</p>
+<p>Indiana Wesleyan University. (2026). <i>4.3 Assignment: Data challenge scenarios</i> [Lesson]. AIML-500 Machine Learning Fundamentals, Brightspace.</p>
 </div>
 
 <footer>© 2026 Ali Bakhareba · Coursework artifact, M.S. in Artificial Intelligence – Data Analytics, Indiana Wesleyan University. All scenarios are fictional. <a href="index.html">Back to portfolio home</a></footer>
